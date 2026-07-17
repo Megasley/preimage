@@ -628,7 +628,7 @@ export function ExerciseRunner({
             onResetEnvironment={handleResetEnvironment}
             onRun={handleRun}
             disabled={isCompleted}
-            statusMessage={layout === 'workspace' ? null : message}
+            statusMessage={message}
             status={status}
           />
         </section>

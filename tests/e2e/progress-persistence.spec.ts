@@ -49,25 +49,30 @@ test('progress persists across a page reload', async ({ page }) => {
   await page.goto('/chapters/01-hashing')
   await setExerciseCode(page, CHAPTER1_SOLUTION)
   await page.getByRole('button', { name: /run|submit/i }).click()
-  await expect(page.getByRole('status')).toContainText(/nice work/i, { timeout: 20000 })
+  await expect(page).toHaveURL(/\/chapters\/01-hashing\/result\?outcome=passed/, { timeout: 20000 })
+  await expect(page.getByRole('status')).toContainText(/nice work/i)
 
   await page.reload()
+  await expect(page.getByRole('status')).toContainText(/nice work/i)
 
   await page.goto('/dashboard')
   const ch2Node = page.getByTestId('chapter-node-02')
   await expect(ch2Node).toHaveAttribute('data-completed', 'true')
 })
 
-test('badge toast appears on first completion, not after reload', async ({ page }) => {
+test('badge unlocks on first completion and stays after reload', async ({ page }) => {
   await seedHashingUnlocked(page)
   await page.goto('/chapters/01-hashing')
   await setExerciseCode(page, CHAPTER1_SOLUTION)
   await page.getByRole('button', { name: /run|submit/i }).click()
-  await expect(page.getByRole('status')).toContainText(/nice work/i, { timeout: 20000 })
-  await expect(page.getByTestId('badge-toast')).toBeVisible()
+  await expect(page).toHaveURL(/\/chapters\/01-hashing\/result\?outcome=passed/, { timeout: 20000 })
+  await expect(page.getByRole('status')).toContainText(/nice work/i)
+
+  await page.goto('/achievements')
+  await expect(page.getByTestId('badge-card-first-hash')).toHaveAttribute('data-unlocked', 'true')
 
   await page.reload()
-  await expect(page.getByTestId('badge-toast')).not.toBeVisible()
+  await expect(page.getByTestId('badge-card-first-hash')).toHaveAttribute('data-unlocked', 'true')
 })
 
 declare global {

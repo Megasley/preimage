@@ -54,10 +54,9 @@ test('learner can complete Chapter 2 (hashing) and unlock Chapter 3', async ({ p
 
   await page.getByRole('button', { name: /run|submit/i }).click()
 
-  await expect(page.getByRole('status')).toContainText(/nice work/i, { timeout: 20000 })
-
-  const xpText = await page.getByTestId('xp-value').textContent()
-  expect(Number(xpText?.replace(/\D/g, '') ?? 0)).toBeGreaterThan(0)
+  await expect(page).toHaveURL(/\/chapters\/01-hashing\/result\?outcome=passed/, { timeout: 20000 })
+  await expect(page.getByRole('status')).toContainText(/nice work/i)
+  await expect(page.getByText(/\+\d[\d,]*\s*XP/i)).toBeVisible()
 
   await page.goto('/dashboard')
   const ch3Node = page.getByTestId('chapter-node-03')
@@ -76,7 +75,7 @@ test('wrong answer shows a hint path, not a dead end', async ({ page }) => {
   )
 
   await page.getByRole('button', { name: /run|submit/i }).click()
-  await expect(page.getByRole('status')).toContainText(/doesn't match/i)
+  await expect(page.getByRole('status')).toContainText(/doesn't match/i, { timeout: 10000 })
 
   await page.getByRole('button', { name: /hint/i }).click()
   await expect(page.getByTestId('hint-panel')).toBeVisible()

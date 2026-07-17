@@ -37,7 +37,9 @@ export function ChallengeAttemptedView({ slug, outcome }: Props) {
           <AlertIcon size={40} />
         </div>
         <h1 className="font-display text-3xl font-bold text-preimage-text">Almost there!</h1>
-        <p className="mt-3 text-preimage-muted-light">{result.message}</p>
+        <p role="status" className="mt-3 text-preimage-muted-light">
+          {result.message}
+        </p>
 
         {result.comparison && (
           <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -124,7 +126,9 @@ export function ChallengePassedView({ slug, outcome }: Props) {
           <CheckCircleIcon size={56} />
         </div>
         <h1 className="font-display text-4xl font-bold text-preimage-accent">You did it!</h1>
-        <p className="mt-3 text-preimage-muted-light">{result.message}</p>
+        <p role="status" className="mt-3 text-preimage-muted-light">
+          {result.message}
+        </p>
 
         <div className="mx-auto mt-8 max-w-xs rounded-xl border border-preimage-border bg-preimage-surface p-6">
           <p className="font-mono text-xs uppercase text-preimage-accent">Reward claimed</p>

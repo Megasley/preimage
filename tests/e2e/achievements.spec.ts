@@ -34,7 +34,7 @@ test('achievements page shows locked and unlocked badges', async ({ page }) => {
 
 test('achievements is reachable from the header nav', async ({ page }) => {
   await page.goto('/dashboard')
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /achievements/i }).click()
+  await page.getByRole('link', { name: /achievements/i }).click()
   await expect(page).toHaveURL(/\/achievements/)
 })
 

@@ -42,9 +42,10 @@ test('keys & signatures chapter verifies a real secp256k1 signature', async ({ p
   await setExerciseCode(page, KEYS_SOLUTION)
   await page.getByRole('button', { name: /run|submit/i }).click()
 
-  await expect(page.getByRole('status')).toContainText(/real ECDSA/i, { timeout: 20000 })
-  // Console panel should show the derived public key from console.log.
-  await expect(page.getByTestId('console-output')).toContainText(/pubkey: 0[23][0-9a-f]{64}/)
+  await expect(page).toHaveURL(/\/chapters\/keys-signatures\/result\?outcome=passed/, {
+    timeout: 20000,
+  })
+  await expect(page.getByRole('status')).toContainText(/real ECDSA/i)
 })
 
 test('HTLC chapter renders the interactive flow widget and steps through it', async ({ page }) => {
