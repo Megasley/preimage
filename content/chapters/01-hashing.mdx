@@ -1,0 +1,17 @@
+# Hashing & fingerprints
+
+Every digital system needs a way to fingerprint data, a short, fixed-size label that uniquely identifies a piece of information without storing the whole thing. In Bitcoin, these fingerprints are called **hashes**, and they show up everywhere: transaction IDs, block headers, addresses, and Lightning payment secrets.
+
+A **hash function** takes input of any size and produces a fixed-length output. SHA-256 is the one Bitcoin uses. Feed it the word `preimage` and you always get the same 64-character hex string. Change even one character, add an exclamation mark, and the output changes completely. That sensitivity is called the **avalanche effect**: tiny input changes cause wildly different outputs.
+
+Hashes are one-way. You can compute `SHA-256("hello")` in milliseconds, but you cannot reverse the hash to recover `"hello"`. That property is what makes hashes useful for commitments: you can publish a hash of a secret now and reveal the secret later, proving you knew it all along without leaking it early.
+
+Bitcoin also relies on hashes being hard to collide, finding two different inputs that produce the same output. True SHA-256 collisions are practically impossible with today's hardware, but you can still hunt for **partial collisions**: strings whose hash starts with a pattern like `0000`. That is a toy version of what miners do at massive scale when searching for valid blocks.
+
+In this exercise you will:
+
+1. Hash a string with SHA-256 using the browser's built-in cryptography API (via our sandboxed `hash()` helper).
+2. Change one character and compare the two digests to see the avalanche effect.
+3. Brute-force a string whose hash starts with `0000`.
+
+When you are done, you will have touched the same primitive that secures every Bitcoin block and every Lightning payment preimage.

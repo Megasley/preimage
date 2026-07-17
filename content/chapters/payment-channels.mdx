@@ -1,0 +1,13 @@
+# Payment channels
+
+A **payment channel** is a shared ledger between two peers, enforced by a Bitcoin **2-of-2 multisig** output. Alice and Bob fund the channel on-chain, say 800,000 sats from Alice and 200,000 sats from Bob, for 1,000,000 sats total **capacity**. After the funding transaction confirms, they stop hitting the blockchain for every payment.
+
+Instead, they exchange **commitment transactions**: signed snapshots of who owns what. Alice pays Bob 50,000 sats off-chain by signing a new state where Alice holds 750,000 and Bob holds 250,000. Both parties keep the latest state; either can broadcast it to settle on-chain if the other disappears.
+
+The channel capacity never changes off-chain, sats move between **local** and **remote** balances, but the sum stays constant. If Alice sends more than she holds, the update is invalid. If Bob sends sats back, the balances shift the other direction. Hundreds of updates can happen in seconds with near-zero fees.
+
+Channels only touch the chain again when opening, cooperatively closing, or forcing a unilateral close with the latest signed state. That is the core scaling insight: one on-chain transaction buys unlimited off-chain updates between the same two peers.
+
+Understanding balance arithmetic is a prerequisite for everything else in Lightning, HTLCs, routing fees, and liquidity puzzles all reduce to moving sats between local and remote sides of a channel.
+
+In the exercise, you will apply a series of off-chain payments to an opening channel state and return the final balances, total capacity, and Alice's net change, the same bookkeeping every Lightning node performs internally.

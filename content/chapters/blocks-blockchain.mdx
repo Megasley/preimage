@@ -1,0 +1,17 @@
+# Blocks & the blockchain
+
+Individual transactions are packaged into **blocks**. Each block has a **header**: a compact 80-byte summary containing the previous block hash, a Merkle root of its transactions, a timestamp, difficulty bits, and a nonce, plus a list of transaction data. Miners grind on the header hash to find a value below the network target; when they succeed, the block is valid **proof of work**.
+
+The **blockchain** is a hash-linked list: every header points at the previous block's hash. Change one old block and every descendant header becomes invalid. Full nodes download headers first, then blocks, and reject any chain whose links break. The **chain tip** is the latest block of the highest-work valid chain they know about.
+
+This linking is why confirmations matter. Each new block buried on top of your transaction makes rewriting history exponentially harder. A light client may only fetch headers; a full node validates everything, signatures, scripts, subsidy rules, and weight limits.
+
+The **Merkle root** in each header commits to all transactions in the block without storing them twice. That structure powers SPV proofs: show a transaction, its Merkle path, and a header chain, and a verifier can trust inclusion without downloading every byte.
+
+In this exercise you will:
+
+1. Walk a simplified list of block headers with height, hash, and `prevHash`.
+2. Verify that each block's `prevHash` matches the prior block's hash.
+3. Compute a **Merkle root** from transaction IDs using the duplicate-last pairing rule (*Programming Bitcoin* ch. 9).
+4. Serialize an 80-byte header, hash it, and check whether it meets the difficulty target.
+5. Report chain validity, break height, tip hash, merkle root, header hash, and PoW result.

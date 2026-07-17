@@ -1,0 +1,17 @@
+# Mining & block rewards
+
+**Mining** is the process of finding a valid block header hash through brute-force search. Miners compete to produce a hash below the network **difficulty target**, which adjusts every 2,016 blocks (roughly every two weeks) so blocks arrive about every ten minutes. The work is wasteful by design, it makes rewriting history expensive.
+
+The primary reward is the **block subsidy**: new sats minted in the **coinbase** transaction, the first tx in every block. The subsidy started at 50 BTC per block and **halves every 210,000 blocks** (~four years). After 64 halvings the subsidy reaches zero; miners then rely entirely on **transaction fees**.
+
+At height 0 the subsidy is 5,000,000,000 satoshis. At block 210,000 it drops to 2,500,000,000; at 420,000 to 1,250,000,000, and so on. This schedule caps total supply near 21 million BTC and is enforced by every node, no central issuer can print more.
+
+Fees ride alongside the subsidy in the coinbase output. During congestion, fee revenue can dominate miner income even before the final subsidy disappears. Understanding halving math helps you read block explorers, model security budgets, and reason about long-term incentives.
+
+Each valid block header is an 80-byte structure: version, previous block hash, Merkle root, timestamp, compact **bits** (encoding the target), and **nonce**. Miners increment the nonce (and sometimes tweak extranonce in the coinbase) until `hash256(header)` falls below the target, the proof-of-work check you practiced in the blocks chapter.
+
+In this exercise you will:
+
+1. Compute the block subsidy at different chain heights using the halving interval.
+2. Return subsidy values at genesis, the first halving, and a later epoch.
+3. Confirm the subsidy reaches zero after 64 halvings, the same arithmetic Bitcoin Core applies on every block.

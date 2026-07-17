@@ -1,0 +1,13 @@
+# Commitment & revocation
+
+Every off-chain balance update in Lightning produces a new **commitment transaction**: a signed snapshot both peers agree is current. The danger is old snapshots: if Alice still holds a signed state from when she owned 500,000 sats, she could broadcast it after sending those sats to Bob off-chain.
+
+**Revocation** solves this. When moving from version 2 to version 3, Alice gives Bob a **revocation secret** that lets Bob spend version 2 if Alice ever publishes it. Old states are not merely outdated, they are **explicitly revoked** and punishable. Broadcasting a revoked state triggers a **penalty transaction** that forfeits the cheater's funds to the honest party.
+
+Modern channels use **per-commitment secrets** derived from a root seed so each version has a unique revocation key without storing thousands of secrets. The protocol tracks a **commitment number** (or state index) that always increases; anything lower is stale by definition.
+
+From an implementer's view, the critical check is: *was the broadcast state superseded?* If the cheater publishes version 1 after both parties signed version 3, the honest node detects the revoked commitment, constructs the penalty spend using the stored revocation key, and takes the entire channel balance as a deterrent.
+
+This asymmetry, honest mistakes are recoverable, dishonest broadcasts are expensive, is what makes off-chain updates as secure as on-chain enforcement without requiring constant blockchain presence.
+
+In the exercise, you will inspect a channel's version history, identify whether a broadcast state was revoked, and determine whether a penalty claim is valid, the same logic watchtowers and full nodes use when monitoring the chain.

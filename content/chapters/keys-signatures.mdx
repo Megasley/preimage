@@ -1,0 +1,22 @@
+# Keys & signatures
+
+Bitcoin ownership is not account-based, it is **key-based**. If you control the private key that matches a locking condition on a UTXO, you can spend it. A **private key** is a large random number. Its matching **public key** can be shared openly. From the public key, Bitcoin derives **addresses** that receive funds.
+
+A **digital signature** proves you had the private key at signing time without revealing the key itself. Bitcoin uses ECDSA over the **secp256k1** curve, and so does this exercise. The code you write here performs the same elliptic-curve math that secures real mainnet transactions. The workflow is always:
+
+1. Hash the message to sign.
+2. Sign with the private key.
+3. Anyone with the public key can verify the signature.
+
+This is how wallets authorize spends, how Lightning nodes authenticate channel updates, and how you prove control without trusting a third party.
+
+### Address formats (Mastering Bitcoin)
+
+From a compressed public key, Bitcoin derives a **pubkey hash** (`HASH160(pubkey)`). That hash appears inside locking scripts:
+
+- **P2PKH**: `OP_DUP OP_HASH160 <pkh> OP_EQUALVERIFY OP_CHECKSIG`; Base58Check encodes the hash as a legacy `1…` address.
+- **P2WPKH**: witness version 0 plus the 20-byte hash; Bech32 encodes it as `bc1q…`.
+
+Same underlying key; different serialization and fee profile. SegWit outputs are cheaper to spend because witness bytes count at a discount.
+
+In this exercise you will derive a real compressed public key from a private key, produce a genuine ECDSA signature over the message digest, verify it, build P2PKH and P2WPKH locking scripts, and identify the script type, the exact flow every Bitcoin wallet runs when it signs a transaction.

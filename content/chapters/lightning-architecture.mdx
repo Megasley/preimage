@@ -1,0 +1,13 @@
+# Lightning Network architecture
+
+Bitcoin settles roughly seven transactions per second globally. That is fine for final settlement, but terrible for buying coffee. The **Lightning Network (LN)** is a second layer: users lock bitcoin in **payment channels** on-chain, then exchange signed updates off-chain thousands of times before ever broadcasting again.
+
+Think of LN as a stack built on top of Bitcoin. At the bottom sits the **Bitcoin blockchain**: the court of final appeal. When a dispute arises, anyone can publish the latest valid channel state and enforce it with real on-chain transactions. Above that, a **funding transaction** opens a 2-of-2 multisig channel between two peers.
+
+The middle layers handle **commitment transactions**: each balance update produces a new signed state, and older states are revoked so cheating is expensive. **HTLC scripts** add hash-locks and time-locks so payments can hop across multiple channels atomically: either every hop succeeds or none do.
+
+Higher still, the **routing protocol** gossips channel announcements so nodes learn the network graph and compute paths. **BOLT payment messages** standardize invoices, errors, and wire formats. At the top, **wallet and merchant apps** hide the complexity behind "scan QR, pay, done."
+
+Each layer solves one problem and trusts the layer below for enforcement. Channels do not replace Bitcoin; they defer settlement. HTLCs do not replace channels; they make them composable into a network. Routing does not replace HTLCs; it finds paths that honor their constraints.
+
+In the exercise, you will order these layers from the Bitcoin base chain up to user-facing applications, the same mental model protocol engineers use when reading BOLT specs or debugging a stuck payment.

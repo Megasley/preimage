@@ -1,0 +1,11 @@
+# APIs & payment flows
+
+Merchant Lightning integrations typically combine a **REST or gRPC API** with **webhooks** for asynchronous settlement. Unlike card rails, Lightning settles in seconds, but your backend still needs idempotent bookkeeping.
+
+A robust flow looks like this: your server **creates an invoice** tied to an order ID and amount. The client **presents the payment request** (QR, copy-paste, or deep link). Your backend then **awaits settlement**: polling `lookupinvoice`, subscribing to streaming RPC, or receiving a **webhook** when the hashlock clears. Before marking paid, **verify the preimage** (or a trusted node's `settled` flag) so fake callbacks cannot fool you. **Fulfill the order idempotently**: webhooks retry, so use the payment hash as a natural idempotency key. Finally **emit downstream events** (email, inventory, accounting) once, and only once.
+
+Idempotency matters: Lightning can report the same payment multiple times across reconnects. Design handlers so a duplicate preimage returns the original receipt, not a double shipment.
+
+Webhook endpoints should verify HMAC signatures from your node or gateway, reject replayed timestamps, and respond quickly with `200` before slow work.
+
+In the exercise, you will sequence an API + webhook payment handler and identify verification checkpoints, the same contract between frontend, backend, and Lightning node in production apps.

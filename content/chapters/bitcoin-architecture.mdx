@@ -1,0 +1,12 @@
+# Bitcoin architecture
+
+Bitcoin is a **peer-to-peer network** of nodes that share a common rule set. No central server decides what is valid, each full node validates everything independently. Thinking in layers helps:
+
+1. **Application**: wallets, explorers, and your code (RPC clients, Lightning nodes).
+2. **Network**: P2P gossip propagating transactions and blocks.
+3. **Consensus**: proof-of-work rules deciding which chain wins.
+4. **Data**: blocks, transactions, and the UTXO set stored on disk.
+
+When you send a transaction, your wallet (application) broadcasts it to peers (network). Miners include it in a block (consensus). Every node updates its UTXO database (data). Lightning sits mostly at the application layer, but settles on-chain through the same pipeline.
+
+In this exercise you will label components and order the layers, a map you will navigate for the rest of the course.

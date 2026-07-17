@@ -1,0 +1,13 @@
+# Routing
+
+Lightning is a **network** of pairwise channels, not a hub-and-spoke ledger. Alice can pay Dave even without a direct channel by routing through intermediaries, Bob and Carol, who each forward the payment along their own channels using HTLCs.
+
+**Pathfinding** is the art of picking a route through the graph. Nodes gossip channel announcements (capacity hints, fees, policies) so wallets and routing nodes can build a map. When you pay an invoice, your node searches for a path from you to the payee that satisfies every hop's constraints: enough **outbound liquidity**, acceptable **fees**, and compatible **timelock deltas**.
+
+Fees accumulate per hop. A path Alice → Bob → Carol → Dave might cost 2 + 1 + 1 = 4 sats in routing fees, while a direct-looking shortcut through a high-fee edge could cost more even with fewer hops. Good pathfinding minimizes total cost (or latency, or hop count) while respecting liquidity limits at each edge.
+
+Routing is not centralized, each sender chooses its own path. Failed attempts (no liquidity, expired HTLC) trigger **onion rerouting**: try another path without revealing the payment's origin to intermediate nodes.
+
+The graph is dynamic. Channels open and close; balances shift after every payment. A route that worked yesterday may fail today because an intermediate node spent its outbound liquidity on another payment.
+
+In the exercise, you will run a small pathfinding algorithm on a toy network graph, returning the cheapest path and total fee from a sender to a recipient, the same computation Lightning nodes perform thousands of times per day.

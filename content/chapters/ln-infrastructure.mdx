@@ -1,0 +1,11 @@
+# Lightning infrastructure
+
+Running Lightning in production is more than `lnd` in a tmux session. Channels hold real liquidity; downtime means failed payments and angry customers. Treat node operations as **infrastructure**, not a side project.
+
+A practical ops checklist covers six areas. **Secure your seed and static channel backups**: encrypted, off-host, tested restores. **Harden the host** with firewalls, SSH keys, and minimal open ports. **Open balanced channels** with reliable peers or an LSP so you have inbound and outbound liquidity. **Monitor** disk, memory, peer count, channel feerates, and stuck HTLCs. **Test recovery**: restore from backup on regtest before you need it on mainnet. **Rotate credentials**: macaroons and TLS certs should not live forever in plaintext repos.
+
+Liquidity management loops into ops: rebalance lopsided channels, set routing fees consciously, and alert when inbound dries up. Backup without monitoring is false confidence; monitoring without tested restore is theater.
+
+Apps like production POS systems depend on this layer. The capstone in Chapter 27 assumes a healthy node underneath.
+
+In the exercise, you will prioritize the node operations checklist, what to complete before accepting real payments.

@@ -1,0 +1,13 @@
+# Invoices
+
+When you want to be paid on Lightning, you generate an **invoice**: a compact, signed request that tells payers exactly how much to send, where to route, and which **payment hash** locks the HTLC. The dominant format is **BOLT11**, a bech32-encoded string starting with `lnbc`.
+
+A BOLT11 invoice encodes several critical fields: the **amount** (fixed or payable-any), a **payment hash** (`H` from `hash(preimage)`), an **expiry** timestamp, a **description**, and the recipient node's **public key**, plus optional routing hints. Wallets decode the string, display human-readable details, and construct the outgoing HTLC to match.
+
+The payment hash is the cryptographic glue. The invoice issuer holds the **preimage** secret; the payer's node routes sats locked to `H`; only when the issuer reveals `R` does the payment finalize. The invoice never contains the preimage, only its hash.
+
+Expiry protects issuers from stale quotes. A coffee priced at 500 sats should not be payable hours later after the price changed. Nodes reject expired invoices before wasting routing attempts.
+
+Real BOLT11 parsing handles bech32 checksums, tagged fields, and signature recovery. The concept is the same in toy form: extract amount, payment hash, and expiry from an encoded payload and validate them before attempting payment.
+
+In the exercise, you will decode a simplified invoice string into its amount in satoshis, payment hash, and expiry seconds, the first step every wallet performs when you scan a QR code.

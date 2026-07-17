@@ -1,0 +1,11 @@
+# Open source & Git workflows
+
+Bitcoin and Lightning are **open-source-first**. Your first contribution might be a README fix in CLN or a TypeScript SDK wrapper, but maintainers expect the same discipline as a production PR at a tech company.
+
+The workflow is deliberate: **fork or clone** the repo and read CONTRIBUTING.md. **Create a focused branch**: one feature or fix per PR. **Implement with tests**; Lightning projects rarely merge untested protocol changes. **Push your branch** and **open a pull request** with context: what problem, how you solved it, how you tested on regtest or CI. **Address review feedback** promptly, nits matter when money-moving code is involved. **Merge only after approval** and green CI.
+
+Good PR hygiene includes linking an issue, keeping diffs small, describing security implications, and noting backwards compatibility. Force-pushing without notice wastes reviewer time. Bitcoin culture values proof-of-work: run the test suite locally before asking others to review.
+
+Even if you never merge to LDK, learning this loop prepares you for ecosystem jobs and GSoC-style programs.
+
+In the exercise, you will order the Git/PR contribution workflow, the sequence every Bitcoin open-source maintainer expects.

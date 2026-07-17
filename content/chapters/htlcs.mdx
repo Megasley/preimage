@@ -1,0 +1,15 @@
+# HTLCs
+
+A **Hashed Timelock Contract (HTLC)** extends a payment channel so value can hop across multiple peers atomically. Two conditions control whether sats move: a **hash-lock** and a **time-lock**.
+
+The **hash-lock** ties payment to a secret **preimage**. The recipient generates `R` and shares `H = hash(R)`; the payer locks the HTLC to `H`. The recipient can claim funds only by revealing `R` on-chain or off-chain. Without the preimage, the hash-lock branch never unlocks.
+
+The **time-lock** (CLTV or CSV in Lightning) sets a deadline measured in block height or time. If the preimage is not revealed before expiry, the HTLC **refunds** to the sender. This prevents funds from locking forever when routing fails midway.
+
+Multi-hop payments chain HTLCs: Alice → Bob → Carol. Each hop uses the same payment hash `H`. Carol reveals `R` to claim from Bob; Bob uses that same `R` to claim from Alice. Either every hop settles or timeouts unwind the chain backward, **atomicity** across the path.
+
+Three questions determine any HTLC outcome: Does the claimant know a preimage whose hash matches `H`? Has the current block height passed the CLTV expiry? Which branch, success or timeout, is valid right now?
+
+Getting this wrong means lost funds or stuck payments. That is why Lightning developers treat HTLC evaluation as core plumbing, not an edge case.
+
+In the exercise, you will evaluate hash-lock and time-lock conditions across several scenarios, preimage present or missing, block height before or after expiry, and return whether each HTLC is claimable and why.

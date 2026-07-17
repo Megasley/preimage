@@ -1,0 +1,16 @@
+# Interacting with Bitcoin nodes
+
+Full nodes expose a **JSON-RPC** interface, a structured API over HTTP where you send `{ "method", "params", "id" }` and get structured responses. Tools like `bitcoin-cli` are thin wrappers around these calls.
+
+Common calls you will use constantly:
+
+- `getblockchaininfo`, chain height, sync status.
+- `getnewaddress`, receive a regtest address.
+- `sendtoaddress`, build and broadcast a simple payment.
+- `getrawtransaction`, inspect a tx by ID.
+
+Hands-on node interaction is how every Bitcoin and Lightning application starts: your code calls RPC (or wraps it in a library), the node validates and executes, and you read the result.
+
+`getblockchaininfo` returns chain name, block height, header height, sync progress, and difficulty, the first call you make to confirm your node is caught up before sending payments.
+
+In this exercise you will build correct JSON-RPC request objects for `getnewaddress` (labeled receive address) and `getblockchaininfo` (sync status), the same shapes every Bitcoin Core client sends.

@@ -1,0 +1,24 @@
+# Running Bitcoin Core
+
+**Bitcoin Core** is the reference full node implementation. Running your own node means you validate the chain yourself instead of trusting someone else's server. For development, **regtest** (regression test mode) gives you a private chain where you control block production, perfect for learning.
+
+Key steps to run Core in regtest:
+
+1. Install Bitcoin Core and create a data directory.
+2. Configure `bitcoin.conf` with `regtest=1`, RPC credentials, and `server=1`.
+3. Start `bitcoind` and use `bitcoin-cli` to interact.
+4. Generate blocks with `generatetoaddress` when you need coins.
+
+Regtest coins have no value, that is the point. You can break things safely, rebuild state, and script flows that would be expensive on mainnet.
+
+Typical regtest workflow after `bitcoind` starts:
+
+```bash
+bitcoin-cli -regtest getblockchaininfo
+bitcoin-cli -regtest generatetoaddress 101 $(bitcoin-cli -regtest getnewaddress)
+bitcoin-cli -regtest getbalance
+```
+
+The 101-block generation unlocks coinbase maturity so regtest coins become spendable.
+
+In this exercise you will pick the correct regtest configuration flags, order the startup steps, and list the CLI commands that fund a fresh regtest wallet.

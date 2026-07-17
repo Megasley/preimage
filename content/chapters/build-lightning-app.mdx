@@ -1,0 +1,11 @@
+# Build a Lightning application
+
+The Part 4 capstone ties prior chapters into one **POS-style flow**: a merchant enters an amount, a customer scans a QR, and the app confirms settlement in real time. You are not rebuilding Lightning, you are orchestrating wallet APIs, UI state, and idempotent backend hooks.
+
+The pseudocode arc is familiar: **initialize** the wallet connection and verify sync. **Capture the sale amount** in sats with optional memo. **Create an invoice** bound to a local order ID. **Render the payment request** as QR and human-readable string. **Poll or subscribe** for payment status with a timeout. **Confirm settlement**, store preimage/hash, and **show a receipt**: then reset for the next sale.
+
+Error paths belong in the same flow: expired invoices, partial connectivity, and user-cancel should surface clearly without corrupting order state.
+
+Real products like Minmo or BitSacco follow this skeleton, embedded wallet, merchant dashboard, webhook to backend, with compliance and fiat layers on top. On regtest you can run the full loop without mainnet risk.
+
+In the exercise, you will order the capstone application flow as pseudocode steps, the blueprint you will implement against LND, CLN, or an embedded SDK.

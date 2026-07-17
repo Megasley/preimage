@@ -1,0 +1,15 @@
+# Practical Lightning exercises
+
+Theory clicks when you simulate a full payment against concrete data, invoice fields, channel balances, a routing graph, and HTLC conditions evaluated together. This capstone chapter mirrors what happens inside a wallet when you confirm "Pay."
+
+You receive a **toy invoice**: amount, payment hash, destination node, and expiry. First, decode and validate it, reject expired or malformed requests before touching the network.
+
+Then **inspect your channels** for outbound liquidity toward the destination. A valid invoice and a valid route are both required; neither alone is sufficient. Pick the channel that can fund the first hop.
+
+**Pathfind** across the gossip graph to the payee, minimizing fees while respecting each edge's capacity. Trace the chosen path and sum routing fees so the total cost is transparent to the user.
+
+Before sending, **evaluate the HTLC** at the final hop: payment hash matches, block height is before CLTV expiry, and the recipient holds the preimage to settle. Simulate preimage revelation and confirm the payment succeeds end-to-end.
+
+Real deployments add retries, MPP, and error onions, but the skeleton is always the same: decode, route, lock, forward, reveal, settle. Master this flow and regtest experiments in Part 4 will feel like filling in details, not learning a new paradigm.
+
+In the exercise, you will run this complete simulation and return a structured result, invoice validity, chosen route, fee total, and whether the payment succeeded.

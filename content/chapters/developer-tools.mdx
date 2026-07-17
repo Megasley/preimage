@@ -1,0 +1,13 @@
+# Lightning developer tools
+
+Three implementations dominate Lightning development today: **LDK** (Lightning Dev Kit), **LND** (Lightning Network Daemon), and **CLN** (Core Lightning). They all speak the same protocol on the wire, but they optimize for different integration styles.
+
+**LND**, written in Go, is the most deployed full node for production APIs. It exposes rich **gRPC and REST** interfaces, ships with ecosystem tools like Loop and Pool, and fits teams running merchant infrastructure or microservices that create invoices and track payments server-side.
+
+**CLN**, the C implementation from Blockstream, targets operators who want a **lean, plugin-friendly** node. Its Unix-socket RPC and hook system make it popular for research, custom routing plugins, and low-resource VPS deployments where you still want a standalone daemon.
+
+**LDK** is a library, not a standalone wallet app. Rust (with mobile bindings) lets you **embed Lightning inside your product**: a POS app, a neobank feature, or a game economy, without forcing users to run their own node. You compose chain sync, channel state, and payments into your app's architecture.
+
+Choosing a stack is a product decision: server-side payment APIs favor LND; plugin-heavy node ops favor CLN; embedded wallets and mobile-first UX favor LDK. Many teams mix layers, LDK in the client, LND on a backend relayer.
+
+In the exercise, you will match each toolchain to the use cases where it shines, the same way a technical lead scopes a Lightning feature before writing integration code.

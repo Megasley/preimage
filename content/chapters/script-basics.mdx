@@ -1,0 +1,22 @@
+# Bitcoin scripting
+
+Bitcoin locks coins with a tiny **stack-based scripting language**: not Turing-complete, but expressive enough for signatures, timelocks, and multisig. Each output has a **scriptPubKey** (locking script); spending supplies a **scriptSig** or **witness** (unlocking script). The combined script executes on a stack; if it ends with a true value on top, the spend is valid.
+
+Opcodes push data, perform arithmetic, compare values, check signatures, and verify hashes. Common patterns include **P2PKH** (`OP_DUP OP_HASH160 <pkh> OP_EQUALVERIFY OP_CHECKSIG`), **P2WPKH** (native SegWit), and **OP_CHECKLOCKTIMEVERIFY** for time-locked contracts. Because the language has no loops, execution cost is bounded, a deliberate safety choice.
+
+Wallets rarely ask users to write scripts by hand, but Lightning, multisig custody, and advanced contracts all compile down to these primitives. Reading script traces on explorers becomes far easier once you have stepped through a few stacks yourself.
+
+In this exercise you will:
+
+1. Execute a real **P2PKH locking script** (`DUP`, `HASH160`, `EQUALVERIFY`, `CHECKSIG`) with a witness stack `[signature, pubkey]`.
+2. Track the final stack and whether validation succeeds, the same pass/fail outcome Bitcoin Core produces.
+3. Identify the script type from its `scriptPubKey` pattern (*Programming Bitcoin* ch. 8).
+
+### Script catalog (Mastering Bitcoin)
+
+| Pattern | Locking script | Typical use |
+|---------|----------------|-------------|
+| **P2PKH** | `OP_DUP OP_HASH160 <20-byte hash> OP_EQUALVERIFY OP_CHECKSIG` | Legacy single-sig addresses (`1…`) |
+| **P2WPKH** | `OP_0 <20-byte hash>` | Native SegWit (`bc1q…`) |
+| **P2SH** | `OP_HASH160 <20-byte hash> OP_EQUAL` | Wrapped scripts (`3…`) |
+| **P2WSH** | `OP_0 <32-byte hash>` | SegWit script hash (`bc1q…` longer) |

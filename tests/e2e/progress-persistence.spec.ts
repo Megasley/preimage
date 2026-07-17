@@ -1,0 +1,77 @@
+import { test, expect } from './test'
+
+const CHAPTER1_SOLUTION = `const base = "preimage"
+const tweaked = "preimage!"
+const baseHash = await hash(base)
+const changedHash = await hash(tweaked)
+let collisionInput = ""
+let collisionHash = ""
+for (let i = 0; i < 500000; i++) {
+  const candidate = "preimage-" + i
+  const h = await hash(candidate)
+  if (h.startsWith("0000")) {
+    collisionInput = candidate
+    collisionHash = h
+    break
+  }
+}
+return { baseHash, changedHash, collisionInput, collisionHash }`
+
+async function seedHashingUnlocked(page: import('@playwright/test').Page) {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('preimage-progress')) return
+    localStorage.setItem(
+      'preimage-progress',
+      JSON.stringify({
+        state: {
+          completedChapters: ['money-and-bitcoin'],
+          unlockedChapters: ['money-and-bitcoin', '01-hashing'],
+          xp: 75,
+          streak: 0,
+          lastActiveDate: null,
+          activityDates: [],
+          badges: [],
+          claimedBadgeIds: [],
+        },
+        version: 0,
+      })
+    )
+  })
+}
+
+async function setExerciseCode(page: import('@playwright/test').Page, code: string) {
+  await page.waitForFunction(() => typeof window.__setExerciseCode === 'function')
+  await page.evaluate((solution) => window.__setExerciseCode?.(solution), code)
+}
+
+test('progress persists across a page reload', async ({ page }) => {
+  await seedHashingUnlocked(page)
+  await page.goto('/chapters/01-hashing')
+  await setExerciseCode(page, CHAPTER1_SOLUTION)
+  await page.getByRole('button', { name: /run|submit/i }).click()
+  await expect(page.getByRole('status')).toContainText(/nice work/i, { timeout: 20000 })
+
+  await page.reload()
+
+  await page.goto('/dashboard')
+  const ch2Node = page.getByTestId('chapter-node-02')
+  await expect(ch2Node).toHaveAttribute('data-completed', 'true')
+})
+
+test('badge toast appears on first completion, not after reload', async ({ page }) => {
+  await seedHashingUnlocked(page)
+  await page.goto('/chapters/01-hashing')
+  await setExerciseCode(page, CHAPTER1_SOLUTION)
+  await page.getByRole('button', { name: /run|submit/i }).click()
+  await expect(page.getByRole('status')).toContainText(/nice work/i, { timeout: 20000 })
+  await expect(page.getByTestId('badge-toast')).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByTestId('badge-toast')).not.toBeVisible()
+})
+
+declare global {
+  interface Window {
+    __setExerciseCode?: (code: string) => void
+  }
+}

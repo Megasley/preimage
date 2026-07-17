@@ -1,0 +1,17 @@
+# UTXOs
+
+Bitcoin does not track account balances the way a bank ledger does. Instead, every payment spends **unspent transaction outputs**: **UTXOs**: coins that previous transactions created but nobody has consumed yet. Your wallet balance is simply the sum of UTXOs your keys can unlock.
+
+When you pay someone, your wallet picks one or more UTXOs as **inputs**, sums their values, and creates new **outputs**: one for the recipient, often one for **change** back to yourself; the miner fee is the difference between inputs and outputs. Once spent, a UTXO disappears forever; it cannot be partially consumed in place, you must spend the whole coin and create fresh outputs.
+
+**Coin selection** is the algorithm wallets use to choose which UTXOs to spend. A greedy **largest-first** strategy is common: sort UTXOs by value descending, accumulate until you cover payment plus fee, then compute change. Simple wallets favor fewer inputs to shrink transaction size; privacy-focused wallets may deliberately pick less obvious combinations.
+
+Understanding UTXOs matters because fees, privacy, and confirmation speed all depend on how you bundle inputs. Many small UTXOs mean larger transactions and higher fees. Consolidating UTXOs during low-fee periods is a practical skill operators learn early.
+
+The UTXO model also explains why Bitcoin is auditable: any full node can verify that every input references a real, unspent output and that no value was created from nothing.
+
+In this exercise you will:
+
+1. Apply a largest-first selection strategy to cover amount plus fee.
+2. Return the selected IDs, total input, change, and fee.
+3. Compute **fee rate** in sat/vB and check whether change is **dust** (outputs below 546 sats are uneconomical to spend, *Mastering Bitcoin* ch. 6).

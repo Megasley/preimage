@@ -1,0 +1,26 @@
+# Block size & throughput
+
+Bitcoin blocks are not unlimited. Since SegWit activated, limits are expressed in **block weight**: a measure that counts non-witness bytes four times and witness bytes once. The consensus cap is **4,000,000 weight units** (often called "4M weight"). **Virtual size (vsize)** is weight divided by four, rounded up; fee markets quote satoshis per vbyte.
+
+A transaction with a large witness (signatures, pubkeys) still pays for that data, but at a discount relative to legacy serialization. This is why SegWit adoption lowered effective fees for the same payment security. Wallets that produce compact witnesses and avoid unnecessary inputs save money.
+
+Throughput follows from the limit: with ~4M weight per block and ~10-minute targets, the network processes a bounded number of payments per hour. Fee spikes appear when demand exceeds that capacity. Layer-two systems like Lightning move frequent small payments off-chain while anchoring security to on-chain blocks.
+
+Operators watch **mempool** size and feerate percentiles to decide when to broadcast or consolidate UTXOs. Developers measure their transaction's weight before signing so users see accurate fee estimates.
+
+### Forks & consensus changes (Mastering Bitcoin)
+
+**Soft forks** tighten or add rules while old nodes still consider new blocks valid (at least superficially). **Hard forks** introduce incompatible rules, non-upgraded nodes reject the new chain entirely. SegWit activated as a soft fork via BIP141; block weight replaced a simple 1 MB cap without splitting the chain.
+
+### Security practices
+
+- **Verify addresses** out of band before sending large amounts.
+- **Run your own node** so you are not trusting a third party's view of the chain.
+- **Protect seed phrases** offline; hardware wallets keep signing keys off networked devices.
+- **Check change outputs**: malware can swap recipient addresses in clipboard attacks.
+
+In this exercise you will:
+
+1. Compute per-transaction weight from base size and witness size.
+2. Sum weight across a block's transactions and derive total vsize.
+3. Check whether the block fits under the 4,000,000 weight cap, the same limit every node enforces at validation.

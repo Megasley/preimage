@@ -1,0 +1,15 @@
+# Lightning payments
+
+An end-to-end Lightning payment stitches together every layer you have studied: invoices, routing, HTLCs, channel balances, and preimage revelation. Understanding the **sequence** prevents subtle bugs in wallet and merchant integrations.
+
+It begins when the payer **decodes the BOLT11 invoice**: extracting amount, payment hash, expiry, and destination hints. The wallet checks expiry and confirms the user approved the amount.
+
+Next, the sender's node **finds a route** through the gossip graph, a path with sufficient outbound liquidity at each hop and acceptable fees. No route means immediate failure before any HTLC is created.
+
+The sender then **creates an outgoing HTLC** on its first-hop channel, locked to the invoice's payment hash with an appropriate CLTV delta. That HTLC propagates hop by hop: each intermediate node **forwards a new HTLC** on its outbound channel, each locked to the same hash with decreasing timelocks.
+
+When the HTLC reaches the **final recipient**, their node recognizes the payment hash matches a held invoice. They **reveal the preimage** to claim the incoming HTLC. The preimage travels backward, each hop uses `R` to settle its incoming HTLC and release the outbound one.
+
+Finally, every hop **settles** off-chain by updating channel balances. The payer's local balance decreases; the recipient's increases. On-chain transactions appear only if something went wrong.
+
+In the exercise, you will order these payment-flow steps correctly, the checklist engineers walk through when tracing a payment from QR scan to settled receipt.

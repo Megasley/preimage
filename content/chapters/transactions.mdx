@@ -1,0 +1,17 @@
+# Bitcoin transactions
+
+A **Bitcoin transaction** is a signed message that reassigns value from existing UTXOs to new outputs. At minimum it contains a **version**, one or more **inputs** (each pointing at a previous `txid` and `vout`), one or more **outputs** (value plus `scriptPubKey`), and a **locktime** that can delay when the transaction becomes valid.
+
+Each **input** references an earlier output and carries a **scriptSig** or **witness** that proves the spender can unlock it. Each **output** locks sats to a spending condition, usually a public-key hash (P2PKH), a script hash (P2SH), or a native SegWit program (P2WPKH / P2WSH). The sum of output values must not exceed the sum of inputs; the gap is the **fee** paid to miners.
+
+Transactions are serialized into raw bytes, hashed (txid), and broadcast to the mempool. Nodes validate structure, signatures, and value conservation before relaying. SegWit transactions separate witness data, which affects how **weight** and **vsize** are computed, topics you will tackle in the block-size chapter.
+
+Building transactions by hand, even in simplified form, demystifies what wallets do under the hood. You see why change outputs exist, why input order matters for privacy, and why invalid output totals are rejected instantly.
+
+In this exercise you will:
+
+1. Serialize fields with **little-endian integers** and **varints** (*Programming Bitcoin* ch. 5).
+2. Assemble a transaction skeleton with version, locktime, inputs, and outputs.
+3. Build a **sighash** digest, sign it with ECDSA, and verify the signature.
+4. Identify output script types (P2PKH vs P2WPKH) from their `scriptPubKey` bytes.
+5. Return a structured object representing a valid payment plus change, the blueprint every signer needs before broadcasting.

@@ -1,0 +1,15 @@
+# Scripts that talk to Bitcoin Core
+
+**Bitcoin Core** exposes a JSON-RPC interface over HTTP. Automation, wallets, dashboards, CI pipelines, sends JSON objects with `jsonrpc`, `id`, `method`, and `params`; Core replies with `result` or `error`. The `bitcoin-cli` tool is a thin wrapper around the same calls.
+
+Typical workflows fetch chain state (`getblockchaininfo`), inspect mempool entries (`getrawmempool`), decode or broadcast transactions (`decoderawtransaction`, `sendrawtransaction`), and scan UTXO sets (`listunspent`). Authentication uses HTTP basic auth with an RPC cookie or configured credentials; on regtest you can mine instantly with `generatetoaddress` for local testing.
+
+Building correct request objects is the first step toward any integration. The `id` field correlates responses when you pipeline requests; `params` is always an array even when empty. Method names are case-sensitive strings defined by Core's RPC table.
+
+Scripts that talk to Core should handle errors gracefully, `-28` during warmup, `-26` for mempool rejections, and never log secrets. In production, restrict RPC to localhost or a VPN, and scope credentials narrowly.
+
+In this exercise you will:
+
+1. Construct a valid JSON-RPC 2.0 request envelope.
+2. Set the method and params for a real Core call (`getblockchaininfo`).
+3. Return the request object ready to POST, the same payload `bitcoin-cli` serializes under the hood.

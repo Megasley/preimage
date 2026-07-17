@@ -1,0 +1,13 @@
+# Liquidity
+
+Lightning channels hold real bitcoin, but **direction matters**. Your **local balance** is sats you can send (outbound liquidity). Your **remote balance** is sats your peer holds, the amount they can send you (your inbound liquidity). A channel with 900,000 sats on your side and 100,000 on theirs lets you pay up to 900,000 sats but receive only 100,000 sats more.
+
+**Outbound liquidity** is what you spend. Every payment you send shifts sats from local to remote, depleting your ability to pay further until payments flow back or you **rebalance** (loop out, submarine swap, or ask a peer to pay you).
+
+**Inbound liquidity** is what you need to receive. Merchants and invoice issuers constantly manage inbound, without it, customers see "no route" errors even when the merchant has plenty of total channel capacity.
+
+Liquidity is **per-channel**, not per-node. A node with three peers might have 500,000 sats outbound to Bob but only 50,000 to Carol. An 80,000-sat payment to a destination reachable only through Carol fails even if the Bob channel could cover it, single-path payments cannot pull from multiple channels without **multi-path payments (MPP)**.
+
+Managing liquidity is the operational heart of running a routing node: open channels toward well-connected peers, monitor skew, and rebalance before routes dry up.
+
+In the exercise, you will analyze a node's channel balances, pick the correct outbound channel for a payment amount, and compute maximum receivable inbound capacity, the same puzzle every Lightning operator solves daily.

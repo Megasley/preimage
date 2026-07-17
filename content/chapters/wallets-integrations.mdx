@@ -1,0 +1,11 @@
+# Wallet integrations
+
+A Lightning wallet is not just key storage, it is a **state machine** that tracks channel balances, pending HTLCs, and invoice lifecycle. Integrating one into your app means wiring cryptography, networking, and UX into a reliable flow.
+
+The integration path usually follows six steps. First, **load or generate keys** and derive the node's identity. Second, **connect** to a peer, your own node, an LSP, or a hosted backend. Third, **sync channel state** so balances and invoices reflect the network. Fourth, **create or pay**: issue a BOLT11 invoice for receive, or resolve a payment route for send. Fifth, **handle settlement**: capture preimage on receive, confirm payment hash on send, update your UI. Sixth, **persist and back up** channel data so restarts do not risk funds.
+
+Embedded wallets (LDK, Breez SDK) hide most transport but still require you to manage recovery material and invoice callbacks. Remote-node wallets (Zeus-style) proxy RPC calls to a home node, simpler crypto on-device, but the node must stay online.
+
+Get the ordering wrong and payments silently fail: creating invoices before sync yields stale states; skipping backup means a channel close can cost real money.
+
+In the exercise, you will order the wallet integration flow, the checklist every embedded-payments engineer follows before shipping.
