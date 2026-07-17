@@ -1,5 +1,7 @@
 # Preimage
 
+> **90% vibecoded.** Built mostly with AI pair-programming (Cursor), then shaped by hand.
+
 Gamified, hands-on learning for Bitcoin and Lightning developers. Build protocol skills in the browser with real JavaScript exercises, instant validators, and a chapter roadmap from money basics through Lightning.
 
 **License:** [MIT](LICENSE)
